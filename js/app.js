@@ -175,6 +175,7 @@ function setTab(k) {
   map.closePopup();
   globeCall("closeInfo"); // info.js keyinroq yuklanadi — ishga tushishda hali bo'lmasligi mumkin
   state.tab = k;
+  track("bolim/" + k, "Bo‘lim: " + TABS[k].label);
   state.sel = null;
   state.q = "";
   $("q").value = "";
@@ -613,6 +614,7 @@ $("play").addEventListener("click", () => {
   const SPEED = 0.028; // chiziq ulushi / soniya
   anim = { t0: performance.now(), from };
   $("play").textContent = "⏸ To'xtatish";
+  track("sayohat", "Tarix bo‘ylab sayohat");
   const step = (now) => {
     if (!anim) return;
     const p = Math.min(anim.from + ((now - anim.t0) / 1000) * SPEED, 1);

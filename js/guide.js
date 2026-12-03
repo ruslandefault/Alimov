@@ -82,7 +82,8 @@ function guideShow(i) {
   // Keyingi videoni oldindan yuklab qo'yamiz
   if (!last) { const pre = new Image(); pre.src = `media/guide/${GUIDE[guideAt + 1].v}.jpg`; }
 }
-function openGuide(i = 0) {
+function openGuide(i = 0, auto = false) {
+  track(auto ? "qollanma/avto" : "qollanma/tugma", auto ? "Qo‘llanma: birinchi kirish" : "Qo‘llanma: ? tugmasi");
   guideBack = document.activeElement;
   guideEl.hidden = false;
   document.body.classList.add("guide-open");
@@ -100,7 +101,11 @@ function closeGuide() {
 
 gq(".guide-x").onclick = closeGuide;
 gq(".guide-prev").onclick = () => guideShow(guideAt - 1);
-gq(".guide-next").onclick = () => (guideAt === GUIDE.length - 1 ? closeGuide() : guideShow(guideAt + 1));
+gq(".guide-next").onclick = () => {
+  if (guideAt < GUIDE.length - 1) return guideShow(guideAt + 1);
+  track("qollanma/tugatildi", "Qo‘llanma oxirigacha ko‘rildi");
+  closeGuide();
+};
 guideEl.addEventListener("click", (e) => { if (e.target === guideEl) closeGuide(); });
 // Oyna ochiq bo'lganda klaviatura faqat qo'llanmaga tegishli (vaqt chizig'i yilni surmasin)
 window.addEventListener("keydown", (e) => {
@@ -126,9 +131,9 @@ gq(".guide-media").addEventListener("pointerup", (e) => {
   if (Math.abs(dx) > 40) guideShow(guideAt + (dx < 0 ? 1 : -1));
 });
 
-$("helpBtn").onclick = () => openGuide(0);
+$("helpBtn").onclick = () => openGuide(0, false);
 
 // Birinchi kirishda
 let guideSeen = false;
 try { guideSeen = !!localStorage.getItem(GUIDE_KEY); } catch (e) { /* */ }
-if (!guideSeen) setTimeout(() => openGuide(0), 700);
+if (!guideSeen) setTimeout(() => openGuide(0, true), 700);
