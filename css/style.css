@@ -22,6 +22,9 @@ header h1 { margin: 0; font: 600 20px/1.15 Georgia, "Times New Roman", serif; le
 header p { margin: 0; color: var(--muted); font-size: 12.5px; }
 .badge { margin-left: auto; font-size: 12px; color: var(--muted); border: 1px solid var(--line);
   padding: 3px 10px; border-radius: 99px; }
+.helpBtn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #6a5238; background: #2b2016;
+  color: var(--text); font: 700 16px/1 Georgia, serif; cursor: pointer; flex: none; box-shadow: 0 1px 4px #0005; }
+.helpBtn:hover, .helpBtn:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; outline: none; }
 
 /* ---------- Asosiy joylashuv ---------- */
 .layout { flex: 1; display: grid; grid-template-columns: 330px 1fr; min-height: 0; }
@@ -198,6 +201,8 @@ main { display: grid; grid-template-rows: 1fr auto; min-height: 0; min-width: 0;
   body { display: block; }
   header.top { padding: 8px 12px; }
   .badge { margin-left: 0; }
+  header.top { position: relative; padding-right: 54px; }
+  .helpBtn { position: absolute; right: 12px; top: 10px; }
   .layout { grid-template-columns: 1fr; height: auto; }
   main { grid-template-rows: 62vh auto; } aside { grid-row: 2; border-right: 0; }
   #list { max-height: none; }
@@ -287,3 +292,39 @@ main { display: grid; grid-template-rows: 1fr auto; min-height: 0; min-width: 0;
   @keyframes infoUp { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
   .has-info .leaflet-right .leaflet-control { margin-right: 10px; }
 }
+
+/* ---------- Qo'llanma oynasi ---------- */
+.guide { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 12px;
+  background: #0f0a06a6; backdrop-filter: blur(2px); animation: guideIn .2s ease-out; }
+@keyframes guideIn { from { opacity: 0; } to { opacity: 1; } }
+.guide-card { position: relative; width: min(560px, 100%); max-height: calc(100vh - 24px); overflow: auto;
+  background: #5a4634; color: var(--text); border-radius: 12px; padding: 22px 24px 18px;
+  box-shadow: 0 18px 50px #000a, 0 0 0 1px #ffffff12 inset; }
+.guide-card.swap .guide-media, .guide-card.swap h2, .guide-card.swap .guide-p { animation: guideSwap .3s ease-out; }
+@keyframes guideSwap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.guide-x { position: absolute; top: 10px; right: 12px; border: 0; background: none; color: #f1e7d6; font-size: 18px;
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+.guide-x:hover, .guide-x:focus-visible { background: #ffffff1a; outline: none; }
+.guide-media { margin-top: 26px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #2b2016;
+  box-shadow: 0 4px 16px #0006; touch-action: pan-y; }
+.guide-media video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.guide h2 { margin: 20px 0 10px; font: 600 22px/1.25 Georgia, "Times New Roman", serif; }
+.guide-p { margin: 0; color: #d9c9b0; font-size: 14.5px; line-height: 1.6; min-height: 4.8em; }
+.guide-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+.guide-dots { display: flex; gap: 7px; }
+.guide-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: #c9bba6; cursor: pointer; }
+.guide-dots button.on { background: var(--accent); }
+.guide-dots button:focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; }
+.guide-nav { display: flex; gap: 6px; }
+.guide-nav button { min-width: 38px; height: 38px; border-radius: 8px; border: 0; background: none; color: var(--accent2);
+  font-size: 28px; line-height: 1; cursor: pointer; }
+.guide-nav button:hover, .guide-nav button:focus-visible { background: #ffffff14; outline: none; }
+.guide-nav .guide-next.wide { font: 600 14px/1 inherit; font-family: inherit; padding: 0 18px; background: var(--accent); color: #fff; }
+.guide-nav .guide-next.wide:hover, .guide-nav .guide-next.wide:focus-visible { background: var(--accent2); }
+@media (max-width: 800px) {
+  .guide-card { padding: 16px 16px 12px; }
+  .guide-media { margin-top: 30px; }
+  .guide h2 { font-size: 19px; margin-top: 14px; }
+  .guide-p { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .guide, .guide-card.swap * { animation: none !important; } }

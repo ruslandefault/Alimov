@@ -879,20 +879,11 @@ function pickFeatured(now = new Date()) {
   for (const ch of localDateKey(now)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return { v: VIDEOS[h % VIDEOS.length], flag: "⭐ Kun videosi" };
 }
-const HINT_KEY = "tarixXaritasi.hintSeen2";
-function firstVisitHint() {
-  try {
-    if (localStorage.getItem(HINT_KEY)) return "";
-    localStorage.setItem(HINT_KEY, "1");
-  } catch (e) { /* localStorage yopiq bo'lsa ham ko'rsatma chiqaveradi */ }
-  return "👇 Pastdagi <b>vaqt chizig‘ida</b> yilni tanlang — xarita o‘sha davr chegaralarini ko‘rsatadi. Tepadagi bo‘limlarda <b>hukmdorlar, shaxslar va janglar</b> bor.";
-}
 function showFeatured() {
   const { v, flag } = pickFeatured();
-  const hint = firstVisitHint();
   setYear(Math.round((v.y[0] + v.y[1]) / 2));
   select(v.id, false);
-  openInfo("video", v, { flag, hint });
+  openInfo("video", v, { flag });
   if (isGlobe()) { globeFly(v.pos[0], v.pos[1], 1.6); return; }
   const ring = markers[v.id].getElement();
   if (ring) { ring.classList.add("pulse"); setTimeout(() => ring.classList.remove("pulse"), 9000); }

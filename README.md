@@ -17,6 +17,9 @@ Xaritaning chap yuqori burchagida **🗺 Xarita / 🌐 Globus** almashtirgichi b
 (globe.gl, faqat bosilganda yuklanadi) xuddi shu chegaralar, nomlar va belgilar 3D globusda ko'rinadi —
 sichqoncha bilan aylantiring, g'ildirak bilan yaqinlashtiring. Havola `&g=1` bilan globusda ochiladi.
 
+Sahifaga birinchi kirganda **qo'llanma** oynasi chiqadi (qisqa videolar bilan); keyin uni tepadagi
+**?** tugmasi bilan istalgan payt ochish mumkin.
+
 Pastdagi vaqt chizig'ida yilni suring, ◀ ▶ (yoki klaviaturada ← →, Shift bilan 10 yil) bilan bir yilga
 yuring, yoki yilni pufakchaga yozing (miloddan avvalgi uchun `-300`). "▶ Tarix bo'ylab sayohat" yillarni
 o'zi suradi. Manzil satri joriy holatni saqlaydi (`#t=battles&y=1355&v=…`) — havolani ulashish mumkin.
@@ -26,6 +29,17 @@ o'zi suradi. Manzil satri joriy holatni saqlaydi (`#t=battles&y=1355&v=…`) —
 - `videos.js` — videolar ro'yxati (qo'lda to'ldiriladi)
 - `data/rulers.js`, `data/people.js`, `data/battles.js` — Wikidata'dan yaratilgan, qo'lda tahrirlamang
 - `tools/fetch_wikidata.py` — shu fayllarni qayta yaratadi
+- `js/guide.js`, `media/guide/` — qo'llanma oynasi va uning videolari
+- `tools/record_guide.mjs` — qo'llanma videolarini saytning o'zidan qayta yozib oladi
+
+## Qo'llanma videolarini yangilash
+Sayt ko'rinishi o'zgarsa, videolarni qayta yozing (Node 22+ va Google Chrome kerak, hech narsa yuklab olinmaydi):
+```
+node tools/record_guide.mjs            # hammasi
+node tools/record_guide.mjs globus     # faqat bittasi: vaqt, bolimlar, vikipediya, globus, videolar
+```
+Chrome ko'rinmas rejimda saytni ochadi, sichqoncha harakatlarini bajaradi va `media/guide/*.webm`
+(+ muqova `*.jpg`) fayllarini yozadi. Matnlar `js/guide.js` ichida.
 
 ## Yangi video qo'shish
 `videos.js` faylining boshiga bitta qator qo'shing (maydonlar fayl boshida tushuntirilgan)
