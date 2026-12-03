@@ -10,6 +10,8 @@
 //    y   — [boshlanish, tugash] yili; minus = miloddan avvalgi
 //    p   — joy nomi;  ll — [kenglik, uzunlik]
 //    a   — 1 bo'lsa: yil/joy sarlavhaga qarab taxminan belgilangan, tekshirish kerak
+//    w   — (ixtiyoriy) Vikipediya maqolasining Wikidata ID'si, masalan "Q855". O'ng oynadagi
+//          Vikipediya maqolasi odatda sarlavhadan avtomatik topiladi; noto'g'ri topilsa, shu yerda bering.
 //    d   — yuklangan sana "YYYY-MM-DD" (faqat eng yangi video uchun kerak).
 //          Eng yangi video 7 kundan yangi bo'lsa, sahifa ochilganda u "Yangi video"
 //          sifatida ko'rsatiladi; aks holda har kuni boshqa "Kun videosi" tanlanadi.
@@ -19,7 +21,7 @@
 // =====================================================================
 const VIDEOS = [
   { id: "5CNSSxw4kbM", r: "R", v: 114, t: "Yosh turklar: inqilob, to‘ntarish va halokat", y: [1908, 1922], p: "Istanbul", ll: [41.01, 28.98], d: "2026-11-30" },
-  { id: "vUUsSP8Qr_E", r: "K", v: 258, t: "Rasputin: dehqondan imperiya iblisigacha", y: [1869, 1916], p: "Sankt-Peterburg", ll: [59.93, 30.34] },
+  { id: "vUUsSP8Qr_E", w: "Q43989", r: "K", v: 258, t: "Rasputin: dehqondan imperiya iblisigacha", y: [1869, 1916], p: "Sankt-Peterburg", ll: [59.93, 30.34] },
   { id: "Fd6kekEG6JQ", r: "R", v: 420, t: "Gladio: davlat ichidagi yashirin davlat", y: [1948, 1990], p: "Rim", ll: [41.90, 12.50] },
   { id: "cJUxcw97Q8A", r: "R", v: 789, t: "Afg‘oniston: nega buyuk davlatlar bu yerda mag‘lub bo‘ladi?", y: [1839, 2021], p: "Kobul", ll: [34.53, 69.17] },
   { id: "I6IoFv3tRTE", r: "R", v: 212, t: "Saudiya Arabistoni: qilich, din va neftdan superdavlatgacha", y: [1744, 2020], p: "Ar-Riyod", ll: [24.71, 46.68] },
@@ -27,7 +29,7 @@ const VIDEOS = [
   { id: "wooPfv_2cQw", r: "K", v: 494, t: "Saddam Husayn: hokimiyatdan dorga qadar", y: [1937, 2006], p: "Bag‘dod", ll: [33.31, 44.36] },
   { id: "vstb_qlSYIU", r: "R", v: 248, t: "Nega Meksika kartellarni yenga olmayapti?", y: [1980, 2025], p: "Kulyakan, Meksika", ll: [24.80, -107.39] },
   { id: "3JcHI1cg7Go", r: "R", v: 85,  t: "Beslan: Maktabda aslida nima bo‘lgan?", y: [2004, 2004], p: "Beslan", ll: [43.19, 44.54] },
-  { id: "K9286q7uq2s", r: "R", v: 486, t: "Katta o‘yin: Markaziy Osiyo uchun yashirin kurash", y: [1830, 1907], p: "Markaziy Osiyo", ll: [39.65, 66.96] },
+  { id: "K9286q7uq2s", w: "Q216702", r: "R", v: 486, t: "Katta o‘yin: Markaziy Osiyo uchun yashirin kurash", y: [1830, 1907], p: "Markaziy Osiyo", ll: [39.65, 66.96] },
   { id: "oh8F2KyFEKY", r: "R", v: 381, t: "Bir asrlik mojaro: Yaqin Sharq nega tinchlik ko‘rmayapti?", y: [1917, 2025], p: "Quddus", ll: [31.77, 35.21] },
   { id: "1_Nn4TaYxWA", r: "R", v: 459, t: "Sirli tashkilotlar | 300 yillik fitna nazariyasi tahlili", y: [1717, 2025], p: "London", ll: [51.51, -0.13] },
   { id: "MkfTIRO20N8", r: "R", v: 184, t: "Markaziy Osiyo va Xitoy | Bizni aslida nima bog‘lab kelgan?", y: [-138, 2025], p: "Qashqar", ll: [39.47, 75.99] },
@@ -43,7 +45,7 @@ const VIDEOS = [
   { id: "ZD7uD7CHZAo", r: "K", v: 277, t: "Leonid Brejnev | Tanazzuldan oldingi oltin davr", y: [1906, 1982], p: "Moskva", ll: [55.75, 37.62] },
   { id: "IYPUAfKGZJ8", r: "K", v: 544, t: "Ivan Grozniy | Taqdir bilan yakkama-yakka", y: [1530, 1584], p: "Moskva", ll: [55.75, 37.62] },
   { id: "tjVVc6Ln5QA", r: "K", v: 142, t: "Stiv Jobs | Muvaffaqiyat cho‘qqisidagi yolg‘iz daho", y: [1955, 2011], p: "Kupertino, Kaliforniya", ll: [37.32, -122.03] },
-  { id: "dtjO7F135zA", r: "K", v: 363, t: "Otaturk | Millatni yaratish uchun imperiyani yo‘q qilgan odam", y: [1881, 1938], p: "Anqara", ll: [39.93, 32.86] },
+  { id: "dtjO7F135zA", w: "Q5152", r: "K", v: 363, t: "Otaturk | Millatni yaratish uchun imperiyani yo‘q qilgan odam", y: [1881, 1938], p: "Anqara", ll: [39.93, 32.86] },
   { id: "CcfLKUvhKqg", r: "R", v: 372, t: "Buxoro amiri Rossiyaga nima uchun borgan edi?", y: [1868, 1920], p: "Buxoro", ll: [39.77, 64.42], a: 1 },
   { id: "AiJY_YilOps", r: "R", v: 214, t: "Yakudza | Samuraylardan mafiyagacha bo‘lgan yo‘l", y: [1600, 2025], p: "Tokio", ll: [35.68, 139.69] },
   { id: "7g5Y1fptbVs", r: "R", v: 587, t: "Ikkinchi jahon urushi | Insoniyatning eng og‘ir xatosi", y: [1939, 1945], p: "Yevropa", ll: [51.00, 10.40] },
@@ -69,13 +71,13 @@ const VIDEOS = [
   { id: "x5cRojFSRIg", r: "R", v: 717, t: "Tojikistonda fuqarolar urushi | Unda O‘zbekistonning roli", y: [1992, 1997], p: "Dushanbe", ll: [38.56, 68.77] },
   { id: "E-f_MVgF0fY", r: "R", v: 38,  t: "Xalq uchun yashagan hukmdorlar ham bo‘lganmi?", y: [700, 1900], p: "Markaziy Osiyo", ll: [40.50, 66.00], a: 1 },
   { id: "OyH6FiwTKxk", r: "K", v: 223, t: "Temur Malik | Mo‘g‘ullarga bo‘ysunmagan mardlik timsoli", y: [1219, 1223], p: "Xo‘jand", ll: [40.28, 69.62] },
-  { id: "diUusXeUJtY", r: "R", v: 392, t: "Buxoro yahudiylarining mufassal tarixi", y: [500, 2000], p: "Buxoro", ll: [39.77, 64.42], a: 1 },
+  { id: "diUusXeUJtY", w: "Q44949", r: "R", v: 392, t: "Buxoro yahudiylarining mufassal tarixi", y: [500, 2000], p: "Buxoro", ll: [39.77, 64.42], a: 1 },
   { id: "nBeyiTiTPww", r: "B", v: 79,  t: "Orol dengizi | Markaziy Osiyodagi ekologik fojialar tarixi", y: [1960, 2024], p: "Mo‘ynoq", ll: [43.77, 59.02] },
   { id: "flZTv4_X6JA", r: "R", v: 247, t: "Qo‘qon xonligining tugatilishi: Po‘latxon harakati", y: [1873, 1876], p: "Qo‘qon", ll: [40.53, 70.94] },
   { id: "BSJLcrf5cbA", r: "K", v: 291, t: "Shayboniyxon | O‘zbek tarixchiligining “o‘gay” o‘g‘li", y: [1451, 1510], p: "Samarqand", ll: [39.65, 66.97] },
   { id: "WnZU6lvNBMM", r: "K", v: 137, t: "Dunyo tarixidagi eng boy odam | Mansa Musa", y: [1280, 1337], p: "Timbuktu, Mali", ll: [16.77, -3.00] },
   { id: "g05AddgeI4A", r: "K", v: 177, t: "Turkiyaning birinchi raqamli dushmani | Abdulloh O‘jalan", y: [1949, 2025], p: "Diyarbakir, Turkiya", ll: [37.91, 40.24] },
-  { id: "0GwFRNYozbE", r: "K", v: 384, t: "Admiral va qaroqchi | Usmonli dengiz hukmdori | Hayriddin Barbarossa", y: [1478, 1546], p: "Jazoir", ll: [36.75, 3.06] },
+  { id: "0GwFRNYozbE", w: "Q200582", r: "K", v: 384, t: "Admiral va qaroqchi | Usmonli dengiz hukmdori | Hayriddin Barbarossa", y: [1478, 1546], p: "Jazoir", ll: [36.75, 3.06] },
   { id: "F6uoWpISiEk", r: "K", v: 237, t: "Niqobli isyonchi | Muqanna", y: [776, 783], p: "Kesh (Shahrisabz)", ll: [39.05, 66.83] },
   { id: "rj2XkkYk3BQ", r: "R", v: 184, t: "100 yil oldingi to‘ylar tarixi | Nima o‘zgardi?", y: [1900, 1930], p: "Toshkent", ll: [41.30, 69.24], a: 1 },
   { id: "zpCqHgRIG4c", r: "R", v: 372, t: "Dukchi Eshon qo‘zg‘oloni | Sabab va oqibatlar", y: [1898, 1898], p: "Andijon", ll: [40.78, 72.34] },
@@ -96,7 +98,7 @@ const VIDEOS = [
   { id: "Ys5gRxLW_S4", r: "R", v: 821, t: "Buxoro amirining oltin xazinalari | Ular qayerda?", y: [1920, 1921], p: "Buxoro", ll: [39.77, 64.42] },
   { id: "b0k5pMzXOos", r: "K", v: 250, t: "Madaminbek | 26 yoshida armiyani boshqargan Farg‘ona burguti", y: [1893, 1920], p: "Marg‘ilon", ll: [40.47, 71.72] },
   { id: "lvshS3gxqjU", r: "K", v: 335, t: "Ahmad Shoh Mas’ud | Panjsher arsloni", y: [1953, 2001], p: "Panjsher, Afg‘oniston", ll: [35.30, 69.50] },
-  { id: "xxUvlC2MnqU", r: "R", v: 185, t: "Gitlerning quturgan itlari | Waffen SS jinoyatlari", y: [1939, 1945], p: "Germaniya", ll: [50.50, 11.00] },
+  { id: "xxUvlC2MnqU", w: "Q153626", r: "R", v: 185, t: "Gitlerning quturgan itlari | Waffen SS jinoyatlari", y: [1939, 1945], p: "Germaniya", ll: [50.50, 11.00] },
   { id: "kCTnS5Ws3NQ", r: "R", v: 134, t: "Titanik | XX asrning eng dahshatli dengiz halokatlaridan biri", y: [1912, 1912], p: "Atlantika okeani", ll: [41.73, -49.95] },
   { id: "kl-hebqgb_s", r: "R", v: 35,  t: "Tarif urushlari | Jahon savdo tashkiloti tarixi | O‘zbekiston va JST", y: [1930, 2025], p: "Jeneva", ll: [46.20, 6.14] },
   { id: "UNvNTk4_4Fk", r: "K", v: 215, t: "Shermuhammadbek | Umrini vatan uchun sarflagan qo‘rboshi", y: [1895, 1970], p: "Farg‘ona", ll: [40.39, 71.78] },
@@ -125,7 +127,7 @@ const VIDEOS = [
   { id: "AGopMTC2GkE", r: "R", v: 23,  t: "Virtual jang | Ikki buyuk xakerning to‘qnashuvi", y: [1994, 1995], p: "San-Diyego, AQSh", ll: [32.72, -117.16], a: 1 },
   { id: "JVRK-o6wbIc", r: "K", v: 40,  t: "Afsungar №1 | Devid Kopperfild", y: [1956, 2025], p: "Las-Vegas, AQSh", ll: [36.17, -115.14] },
   { id: "RHpZs1l3ibI", r: "R", v: 20,  t: "Dahshat soluvchi niqobli “Oq ritsarlar” | Ku-kluks-klan", y: [1865, 1970], p: "Pulaski, Tennessi", ll: [35.20, -87.03] },
-  { id: "PLNRuL0gmUc", r: "K", v: 136, t: "Rimni o‘zgartirgan imperator | Sezar", y: [-100, -44], p: "Rim", ll: [41.90, 12.50] },
+  { id: "PLNRuL0gmUc", w: "Q1048", r: "K", v: 136, t: "Rimni o‘zgartirgan imperator | Sezar", y: [-100, -44], p: "Rim", ll: [41.90, 12.50] },
   { id: "dFmKn_4KUQc", r: "R", v: 9.5, t: "Amundsen va Skott o‘rtasidagi qutb poygasi | Antarktida bahsi", y: [1910, 1912], p: "Antarktida", ll: [-77.85, 166.67] },
   { id: "HuaweyRSyhs", r: "K", v: 64,  t: "Temir va qon | Otto fon Bismark", y: [1815, 1898], p: "Berlin", ll: [52.52, 13.40] },
   { id: "wATvuR3MPZw", r: "R", v: 66,  t: "Salbchilarga tashlangan chaqiruv | Quddus fathi", y: [1187, 1192], p: "Quddus", ll: [31.77, 35.21] },
@@ -137,7 +139,7 @@ const VIDEOS = [
   { id: "9pRzzwNTiLM", r: "R", v: 150, t: "Brejnevni kim o‘ldirmoqchi edi? | Toshkentda nima voqea ro‘y bergan?", y: [1982, 1982], p: "Toshkent", ll: [41.30, 69.24] },
   { id: "Z2JbhwWZtIU", r: "K", v: 44,  t: "Chikagoning tungi hokimi | Al Kapone", y: [1899, 1947], p: "Chikago", ll: [41.88, -87.63] },
   { id: "LPMACXHaj8k", r: "K", v: 422, t: "AQSh asoschi otasi | Benjamin Franklin", y: [1706, 1790], p: "Filadelfiya", ll: [39.95, -75.17] },
-  { id: "VMnA4PVu6iI", r: "K", v: 227, t: "Stalin", y: [1878, 1953], p: "Moskva", ll: [55.75, 37.62] },
+  { id: "VMnA4PVu6iI", w: "Q855", r: "K", v: 227, t: "Stalin", y: [1878, 1953], p: "Moskva", ll: [55.75, 37.62] },
   { id: "78nYN2jrQYg", r: "K", v: 762, t: "Adolf Gitler", y: [1889, 1945], p: "Berlin", ll: [52.52, 13.40] },
   { id: "MwAP9gOJxy0", r: "K", v: 51,  t: "Ernesto Che Gevara", y: [1928, 1967], p: "Gavana, Kuba", ll: [23.11, -82.37] },
 ];

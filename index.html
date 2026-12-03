@@ -4,185 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarix xaritasi — @Alimoff videolari (muxlislar loyihasi)</title>
+<meta name="description" content="@Alimoff kanalidagi tarixiy videolar dunyo xaritasida: davlat chegaralari, hukmdorlar, shaxslar va janglar bilan birga, vaqt chizig'ida.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tarix xaritasi — @Alimoff videolari">
+<meta property="og:description" content="Tarixiy videolar xarita va vaqt chizig'ida: chegaralar, hukmdorlar, shaxslar, janglar. Muxlislar loyihasi.">
+<meta property="og:url" content="https://ruslandefault.github.io/Alimov/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='4' width='20' height='16' rx='4' fill='%23e8742a'/%3E%3Cpath d='M10 8.5v7l6-3.5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-  :root {
-    --bg: #14120f; --panel: #1c1915; --line: #2e2a24; --text: #ece6da; --muted: #a39a8a;
-    --rakurs: #e0a84a; --kim: #5bc0be; --hl: #fff3d6; --accent: #e0a84a;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  button { font: inherit; }
-  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
-    padding: 14px 20px; border-bottom: 1px solid var(--line); }
-  header h1 { margin: 0; font: 600 22px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .3px; }
-  header p { margin: 0; color: var(--muted); }
-  .badge { margin-left: auto; font-size: 12px; color: var(--muted); border: 1px solid var(--line);
-    padding: 3px 10px; border-radius: 99px; }
-  .layout { display: grid; grid-template-columns: 340px 1fr; height: calc(100% - 58px); }
-  aside { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--panel); }
-  .controls { padding: 14px; display: grid; gap: 10px; border-bottom: 1px solid var(--line); }
-  input[type=search], input[type=text] { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--text); font: inherit; }
-  input[type=search] { width: 100%; }
-  input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .chips .lbl { font-size: 11.5px; color: var(--muted); margin-right: 2px; }
-  .chip { border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 12.5px;
-    padding: 4px 10px; border-radius: 99px; cursor: pointer; }
-  .chip:hover { color: var(--text); }
-  .chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .chip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .count { color: var(--muted); font-size: 12px; }
-  .btn { border: 1px solid var(--line); background: #24201b; color: var(--text); padding: 5px 11px;
-    border-radius: 8px; cursor: pointer; font-size: 12.5px; white-space: nowrap; }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary { background: var(--accent); color: #1a1408; border-color: var(--accent); font-weight: 600; }
-  .btn.primary:hover { filter: brightness(1.1); }
-  #list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; }
-  #list li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; }
-  #list li:hover { background: #24201b; }
-  #list li.sel { background: #2c271f; box-shadow: inset 3px 0 0 var(--c); }
-  #list img { width: 96px; aspect-ratio: 16/9; object-fit: cover; border-radius: 5px; background: #000; }
-  #list .t { font-weight: 550; font-size: 13px; line-height: 1.3; }
-  #list .m { color: var(--muted); font-size: 12px; margin-top: 3px; }
-  #list .empty { color: var(--muted); padding: 20px 10px; text-align: center; display: block; cursor: default; }
-  main { display: grid; grid-template-rows: 1fr auto; min-height: 0; min-width: 0; }
-  #map { min-height: 300px; background: #0e0d0b; }
-
-  /* Katta yil ko'rsatkichi xaritada */
-  .yearbox { background: #14120fcc; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px;
-    text-align: right; backdrop-filter: blur(4px); pointer-events: none; }
-  .yearbox .y { font: 600 26px/1.1 Georgia, serif; font-variant-numeric: tabular-nums; color: var(--hl); }
-  .yearbox .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-  /* Vaqt chizig'i */
-  #timeline { border-top: 1px solid var(--line); padding: 10px 20px 6px; background: var(--panel); }
-  .tl-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
-  .tl-head h2 { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
-  .tl-head .hint { font-size: 12px; color: var(--muted); flex: 1; min-width: 120px; cursor: help; }
-  .tl-head label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
-  .tl-head input[type=text] { width: 70px; text-align: center; padding: 4px 8px; font-variant-numeric: tabular-nums; }
-  .tl-head input.bad { outline: 2px solid #e0574a; outline-offset: -1px; }
-  .yerr { font-size: 12px; color: #f08a7e; display: none; flex-basis: 100%; text-align: right; }
-  .yerr.show { display: block; }
-  .tl { position: relative; padding-top: 16px; touch-action: none; user-select: none; cursor: crosshair; }
-  .track { position: relative; }
-  .bar { position: absolute; height: 6px; border-radius: 3px; cursor: pointer; opacity: .9; min-width: 10px; z-index: 1; }
-  .bar:hover, .bar.sel { opacity: 1; outline: 2px solid var(--hl); outline-offset: 1px; z-index: 5; }
-  .bar.dim { opacity: .12; pointer-events: none; }
-  .shade { position: absolute; top: 0; bottom: 0; background: #0b0a08b0; z-index: 2; }
-  .win { position: absolute; top: 0; bottom: 0; z-index: 3; pointer-events: none;
-    border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); }
-  .grip { position: absolute; top: 0; left: 0; right: 0; height: 13px; background: var(--accent); opacity: .85;
-    border-radius: 4px 4px 0 0; pointer-events: auto; cursor: grab;
-    background-image: repeating-linear-gradient(90deg, transparent 0 4px, #1a140855 4px 6px); }
-  .grip:active { cursor: grabbing; }
-  .h { position: absolute; top: 0; bottom: 0; width: 14px; pointer-events: auto; cursor: ew-resize; }
-  .h::after { content: ""; position: absolute; top: 50%; left: 50%; width: 8px; height: 26px; transform: translate(-50%, -30%);
-    background: var(--accent); border-radius: 4px; box-shadow: 0 0 0 2px var(--panel); }
-  .h.l { left: -8px; } .h.r { right: -8px; }
-  .full .win, .full .shade { display: none; }
-  .axis { position: relative; height: 20px; border-top: 1px solid var(--line); margin-top: 4px; }
-  .axis span { position: absolute; top: 3px; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
-
-  .tip { position: fixed; pointer-events: none; background: #000d; color: #fff; padding: 5px 9px; border-radius: 6px;
-    font-size: 12px; z-index: 9999; display: none; max-width: 320px; }
-  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--text); }
-  .leaflet-popup-content { margin: 10px; width: 260px !important; }
-  .pop img { width: 100%; border-radius: 6px; display: block; }
-  .pop .r { font-size: 11px; font-weight: 600; letter-spacing: .6px; margin: 8px 0 2px; }
-  .pop .t { font: 600 14px/1.3 Georgia, serif; }
-  .pop .m { color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
-  .pop a.go { display: inline-block; background: #c4302b; color: #fff; text-decoration: none; padding: 6px 12px;
-    border-radius: 6px; font-size: 12.5px; font-weight: 600; }
-  .pop a.go:hover { background: #e0413b; }
-  .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
-  /* Sayohat paytida ochiladigan mini kartalar */
-  .jcard .leaflet-popup-content { width: 200px !important; margin: 8px; }
-  .jcard .leaflet-popup-content-wrapper { border: 1px solid var(--accent); box-shadow: 0 6px 20px #000b; }
-  .jcard .pop .t { font-size: 13px; }
-  .jcard .pop .m { margin-bottom: 6px; }
-  .jcard .pop a.go { padding: 4px 10px; font-size: 12px; }
-  .jcard { animation: cardIn .35s ease-out; }
-  /* Eskiroq kartalar ixchamlashadi — ustma-ust tushmasligi uchun */
-  .jcard.old .leaflet-popup-content { width: 170px !important; }
-  .jcard.old .pop img, .jcard.old .pop .r, .jcard.old .pop a.go { display: none; }
-  .jcard.old .pop .t { font-size: 12px; }
-  .jcard.old .pop .m { margin: 2px 0 0; font-size: 11px; }
-  .jcard.old .leaflet-popup-content-wrapper { border-color: var(--line); opacity: .9; cursor: pointer; }
-  @keyframes cardIn { from { opacity: 0; } to { opacity: 1; } }
-  .leaflet-interactive { transition: opacity .25s; }
-  /* Sahifa ochilganda ko'rsatiladigan karta ("Yangi video" / "Kun videosi") */
-  .pop .flag { display: inline-block; background: var(--accent); color: #1a1408; font-weight: 700; font-size: 11.5px;
-    padding: 2px 9px; border-radius: 99px; margin-bottom: 7px; }
-  .pop .hint2 { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.4; }
-  .pop .hint2 b { color: var(--text); font-weight: 600; }
-  .feat .leaflet-popup-content-wrapper { border: 1px solid var(--accent); box-shadow: 0 8px 28px #000c; }
-  .feat { animation: cardIn .5s ease-out; }
-  /* Tanlangan doiracha atrofida to'lqin */
-  .pulse { animation: pulse 1.6s ease-out infinite; }
-  @keyframes pulse { 0% { stroke-width: 2; stroke-opacity: 1; } 100% { stroke-width: 18; stroke-opacity: 0; } }
-  @media (max-width: 800px) {
-    .layout { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; }
-    main { grid-row: 1; grid-template-rows: 55vh auto; } aside { grid-row: 2; border-right: 0; }
-    .badge { margin-left: 0; }
-    /* Telefonda kartalar xaritani yopib qo'ymasligi uchun ixchamroq */
-    .leaflet-popup-content { width: 190px !important; margin: 8px; }
-    .pop img { height: 80px; object-fit: cover; }
-    .pop .t { font-size: 13px; }
-    .yearbox { padding: 5px 9px; }
-    .yearbox .y { font-size: 17px; }
-    .yearbox .s { font-size: 11px; }
-  }
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
-  <h1>Tarix xaritasi</h1>
-  <p>@Alimoff kanalidagi videolar xarita va vaqt chizig'ida</p>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Tarix xaritasi</h1>
+      <p>@Alimoff kanalidagi videolar xarita va vaqt chizig'ida</p>
+    </div>
+  </div>
   <span class="badge">Muxlislar loyihasi · rasmiy emas</span>
 </header>
 
 <div class="layout">
   <aside>
     <div class="controls">
-      <input id="q" type="search" placeholder="Qidirish: shaxs, davlat, voqea…" aria-label="Qidirish">
-      <div class="chips" id="rukn"></div>
-      <div class="chips" id="era"></div>
-      <div class="chips" id="sort"></div>
+      <input id="q" type="search" placeholder="Qidirish…" aria-label="Qidirish">
+      <div id="alimovControls">
+        <div class="chips" id="rukn"></div>
+        <div class="chips" id="sort"></div>
+      </div>
       <div class="row">
         <span class="count" id="count"></span>
-        <button class="btn" id="dice" title="Tanlangan videolardan tasodifiysini ochadi">🎲 Tasodifiy</button>
+        <button class="btn" id="dice" title="Ro'yxatdagilardan tasodifiysini ochadi">🎲 Tasodifiy</button>
       </div>
     </div>
     <ul id="list"></ul>
   </aside>
+
   <main>
-    <div id="map"></div>
-    <section id="timeline">
-      <div class="tl-head">
-        <h2>Vaqt chizig'i</h2>
-        <span class="hint" title="Chiziq ustida sichqonchani torting — yangi davr tanlanadi. Oynaning chetlarini cho'zing yoki tepasidagi sariq tutqichdan ushlab suring.">↔ Davrni sichqoncha bilan torting</span>
-        <label>dan <input id="y0" type="text" inputmode="numeric" title="Miloddan avvalgi yillar uchun minus yozing, masalan -247"></label>
-        <label>gacha <input id="y1" type="text" inputmode="numeric"></label>
-        <span class="yerr" id="yerr" role="alert"></span>
-        <button class="btn" id="reset">Butun tarix</button>
-        <button class="btn primary" id="play">▶ Tarix bo'ylab sayohat</button>
+    <div id="mapWrap">
+      <div id="map"></div>
+      <div id="globe" hidden></div>
+      <!-- Ko'rinish: tekis xarita yoki globus -->
+      <div class="viewSwitch" role="group" aria-label="Ko'rinish">
+        <button data-view="map" class="on" title="Tekis xarita">🗺 Xarita</button>
+        <button data-view="globe" title="3D globus: sichqoncha bilan aylantiring, g'ildirak bilan yaqinlashtiring">🌐 Globus</button>
       </div>
-      <div class="tl full" id="tl">
+      <!-- O'ng yon oyna: bosilgan narsa haqida ma'lumot va Vikipediya -->
+      <aside class="info" id="info" hidden aria-live="polite">
+        <button class="info-x" aria-label="Yopish" title="Yopish (Esc)">✕</button>
+        <div class="info-body" id="infoBody"></div>
+      </aside>
+      <!-- TimeMap uslubidagi bo'limlar paneli -->
+      <nav class="tabsPanel" id="tabsPanel" aria-label="Bo'limlar">
+        <div class="tp-head">
+          <span>Tarix xaritasi — Alimov</span>
+          <button id="tpToggle" title="Panelni yig'ish" aria-label="Panelni yig'ish">✕</button>
+        </div>
+        <div class="tp-tabs" id="tabs" role="tablist"></div>
+      </nav>
+      <button class="tpOpen" id="tpOpen" hidden>☰ Bo'limlar</button>
+    </div>
+
+    <section id="timeline">
+      <div class="tl-tools">
+        <button class="btn" id="reset" title="Barcha videolarni yil tanlamasdan ko'rsatish">Butun tarix</button>
+        <button class="btn primary" id="play">▶ Tarix bo'ylab sayohat</button>
+        <span class="tl-info" id="tlInfo"></span>
+        <label class="tl-borders"><input type="checkbox" id="showBorders" checked> Chegaralar</label>
+      </div>
+      <div class="tl" id="tl">
         <div class="track" id="track"></div>
-        <div class="shade" id="shL"></div>
-        <div class="shade" id="shR"></div>
-        <div class="win" id="win">
-          <div class="grip" id="grip" title="Ushlab suring"></div>
-          <div class="h l" id="hL"></div>
-          <div class="h r" id="hR"></div>
+        <div class="band" id="band"></div>
+        <div class="ruler" id="ruler"></div>
+        <div class="cursor" id="cursor">
+          <input class="bubble" id="yearIn" type="text" inputmode="numeric" aria-label="Yil" title="Yilni yozing va Enter bosing. Miloddan avvalgi yillar uchun minus: -300">
+          <div class="stem"></div>
+          <button class="step l" id="prev" title="1 yil orqaga (←)" aria-label="1 yil orqaga">◀</button>
+          <div class="knob"></div>
+          <button class="step r" id="next" title="1 yil oldinga (→)" aria-label="1 yil oldinga">▶</button>
         </div>
       </div>
-      <div class="axis" id="axis"></div>
+      <div class="yerr" id="yerr" role="alert"></div>
     </section>
   </main>
 </div>
@@ -190,482 +93,11 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="videos.js"></script>
-<script>
-// Videolar ro‘yxati videos.js faylida (VIDEOS)
-const RUKN = {
-  R: { name: "TARIX RAKURSI", color: "#e0a84a" },
-  K: { name: "U kim edi?",    color: "#5bc0be" },
-  B: { name: "Boshqa",        color: "#d9826f" },
-};
-
-// Bir shahardagi doirachalar ustma-ust tushmasligi uchun ularni spiral bo'ylab biroz suramiz (v.pos)
-(function spreadMarkers() {
-  const placed = [];
-  VIDEOS.forEach((v) => {
-    let [la, ln] = v.ll, k = 0;
-    while (placed.some(([a, b]) => Math.hypot(a - la, (b - ln) * Math.cos((la * Math.PI) / 180)) < 0.55)) {
-      k++;
-      const ang = k * 2.39996, r = 0.6 * Math.sqrt(k);
-      la = v.ll[0] + r * Math.sin(ang);
-      ln = v.ll[1] + (r * Math.cos(ang)) / Math.cos((v.ll[0] * Math.PI) / 180);
-    }
-    placed.push([la, ln]);
-    v.pos = [la, ln];
-  });
-})();
-const MIN_Y = -300, MAX_Y = 2026;
-const ERAS = [
-  { name: "Antik davr",   from: MIN_Y, to: 499 },
-  { name: "O‘rta asrlar", from: 500,   to: 1499 },
-  { name: "Yangi davr",   from: 1500,  to: 1899 },
-  { name: "XX asr",       from: 1900,  to: 1999 },
-  { name: "Bugun",        from: 2000,  to: MAX_Y },
-];
-const SORTS = { yangi: "Yangi", mashhur: "Mashhur", xron: "Xronologik" };
-
-// Vaqt shkalasi notekis: yaqin tarix kengroq ko'rinadi. [yil, chiziqdagi ulush 0..1]
-const BP = [[MIN_Y, 0], [0, 0.06], [1000, 0.15], [1500, 0.26], [1800, 0.42], [1900, 0.6], [MAX_Y, 1]];
-
-const state = { q: "", rukn: null, p0: 0, p1: 1, sort: "yangi", sel: null };
-const $ = (id) => document.getElementById(id);
-const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-const yearText = (y) => (y < 0 ? `mil. avv. ${-y}` : String(y));
-const rangeText = ([a, b]) => (a === b ? yearText(a) : `${yearText(a)} – ${yearText(b)}`);
-const viewsText = (v) => (v >= 1000 ? `${+(v / 1000).toFixed(1)}M` : `${v}K`) + " ko‘rish";
-// Taxminiy belgilangan yillar oldiga ≈ belgisi qo‘yiladi
-const yearsOf = (v) => (v.a ? "≈ " : "") + rangeText(v.y);
-const thumb = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
-const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-
-function xOf(y) {
-  for (let i = 1; i < BP.length; i++) {
-    const [y0, p0] = BP[i - 1], [y1, p1] = BP[i];
-    if (y <= y1) return p0 + ((Math.max(y, y0) - y0) / (y1 - y0)) * (p1 - p0);
-  }
-  return 1;
-}
-function yOf(p) {
-  for (let i = 1; i < BP.length; i++) {
-    const [y0, p0] = BP[i - 1], [y1, p1] = BP[i];
-    if (p <= p1) {
-      const y = y0 + ((p - p0) / (p1 - p0)) * (y1 - y0);
-      return y < 1500 ? Math.round(y / 10) * 10 : Math.round(y); // qadimda 10 yillik qadam
-    }
-  }
-  return MAX_Y;
-}
-const isFull = () => state.p0 <= 0.001 && state.p1 >= 0.999;
-// Yillar qo'lda yoki davr tugmasi bilan kiritilsa, aniq qiymat saqlanadi (state.yr)
-const yRange = () => (isFull() ? [MIN_Y, MAX_Y] : state.yr || [yOf(state.p0), yOf(state.p1)]);
-
-function matches(v) {
-  if (state.rukn && v.r !== state.rukn) return false;
-  if (!isFull()) {
-    const [a, b] = yRange();
-    if (!(v.y[0] <= b && v.y[1] >= a)) return false;
-  }
-  if (state.q) {
-    const q = state.q.toLowerCase();
-    if (!(v.t.toLowerCase().includes(q) || v.p.toLowerCase().includes(q))) return false;
-  }
-  return true;
-}
-
-// ---------- Xarita ----------
-const map = L.map("map", { worldCopyJump: true }).setView([38, 40], 3);
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-  attribution: "Tiles &copy; Esri", maxZoom: 10, minZoom: 2,
-}).addTo(map);
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-  maxZoom: 10, minZoom: 2, opacity: 0.7,
-}).addTo(map);
-
-const YearBox = L.Control.extend({
-  onAdd() { const d = L.DomUtil.create("div", "yearbox"); d.innerHTML = '<div class="y" id="bigYear"></div><div class="s" id="bigSub"></div>'; return d; },
-});
-new YearBox({ position: "topright" }).addTo(map);
-
-// opts.flag — karta tepasidagi yorliq ("Yangi video", "Kun videosi"); opts.hint — tagidagi ko'rsatma
-function popupHtml(v, opts = {}) {
-  const c = RUKN[v.r].color;
-  return `
-    <div class="pop">
-      ${opts.flag ? `<div class="flag">${esc(opts.flag)}</div>` : ""}
-      <a href="${watch(v.id)}" target="_blank" rel="noopener"><img src="${thumb(v.id)}" alt=""></a>
-      <div class="r" style="color:${c}">${RUKN[v.r].name}</div>
-      <div class="t">${esc(v.t)}</div>
-      <div class="m">${yearsOf(v)} · ${esc(v.p)} · ${viewsText(v.v)}</div>
-      <a class="go" href="${watch(v.id)}" target="_blank" rel="noopener">▶ YouTube’da ko‘rish</a>
-      ${opts.hint ? `<div class="hint2">${opts.hint}</div>` : ""}
-    </div>`;
-}
-
-const markers = {};
-VIDEOS.forEach((v) => {
-  const c = RUKN[v.r].color;
-  const m = L.circleMarker(v.pos, { radius: Math.min(22, 4 + Math.sqrt(v.v) * 0.5), color: c, weight: 1.5, fillColor: c, fillOpacity: 0.45 });
-  m.bindPopup(popupHtml(v));
-  m.on("click", () => select(v.id, false));
-  m.bindTooltip(v.t, { direction: "top", offset: [0, -6] });
-  markers[v.id] = m;
-});
-
-// ---------- Vaqt chizig'i: chiziqlar ----------
-// Balandlik qat'iy cheklangan: videolar ko'payganda qatorlar ingichkalashadi,
-// joy tugasa esa chiziqlar eng tez bo'shaydigan qatorga ustma-ust tushadi.
-const TL_MAX_H = 120, LANE_MAX = 9, LANE_MIN = 4;
-const bars = {};
-function buildTimeline(list) {
-  const track = $("track");
-  track.innerHTML = "";
-  Object.keys(bars).forEach((k) => delete bars[k]);
-  const maxLanes = Math.floor(TL_MAX_H / LANE_MIN);
-  const ends = [];
-  const items = [...list].sort((a, b) => a.y[0] - b.y[0]).map((v) => {
-    const a = xOf(v.y[0]), b = Math.max(xOf(v.y[1]), a + 0.008);
-    let lane = ends.findIndex((end) => end < a - 0.004);
-    if (lane === -1) {
-      if (ends.length < maxLanes) { lane = ends.length; ends.push(0); }
-      else lane = ends.indexOf(Math.min(...ends));
-    }
-    ends[lane] = Math.max(ends[lane], b);
-    return { v, a, b, lane };
-  });
-  const laneH = Math.min(LANE_MAX, TL_MAX_H / Math.max(ends.length, 1));
-  const barH = Math.max(2, Math.round(laneH * 0.67));
-  items.forEach(({ v, a, b, lane }) => {
-    const el = document.createElement("div");
-    el.className = "bar";
-    el.style.cssText = `left:${a * 100}%;width:${(b - a) * 100}%;top:${lane * laneH}px;height:${barH}px;border-radius:${barH / 2}px;background:${RUKN[v.r].color}`;
-    el.addEventListener("click", (e) => { e.stopPropagation(); select(v.id, true); });
-    el.addEventListener("pointerdown", (e) => e.stopPropagation());
-    el.addEventListener("mousemove", (e) => showTip(e, `${v.t} — ${yearsOf(v)}`));
-    el.addEventListener("mouseleave", hideTip);
-    track.appendChild(el);
-    bars[v.id] = el;
-  });
-  track.style.height = Math.ceil(ends.length * laneH) + "px";
-  lastKey = null;
-}
-[-300, 0, 1000, 1500, 1700, 1800, 1900, 1950, 2000].forEach((y) => {
-  const s = document.createElement("span");
-  s.style.left = xOf(y) * 100 + "%";
-  s.textContent = y < 0 ? `${-y} m.a.` : y;
-  $("axis").appendChild(s);
-});
-
-const tip = $("tip");
-function showTip(e, text) { tip.textContent = text; tip.style.display = "block"; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY - 34 + "px"; }
-function hideTip() { tip.style.display = "none"; }
-
-// ---------- Vaqt oynasi (start–end) ----------
-const MIN_W = 0.006;
-function setRange(p0, p1, years = null) {
-  state.yr = years;
-  state.p0 = clamp(Math.min(p0, p1), 0, 1);
-  state.p1 = clamp(Math.max(p0, p1), 0, 1);
-  if (state.p1 - state.p0 < MIN_W) state.p1 = Math.min(1, state.p0 + MIN_W);
-  drawWindow();
-  render();
-}
-function setYears(a, b) {
-  a = clamp(a, MIN_Y, MAX_Y); b = clamp(b, MIN_Y, MAX_Y);
-  setRange(xOf(a), xOf(b), [a, b]);
-  syncInputs(true);
-}
-function syncInputs(force) {
-  const [a, b] = yRange();
-  if (force || document.activeElement !== $("y0")) $("y0").value = a;
-  if (force || document.activeElement !== $("y1")) $("y1").value = b;
-}
-function drawWindow() {
-  const { p0, p1 } = state;
-  $("tl").classList.toggle("full", isFull());
-  $("shL").style.cssText = `left:0;width:${p0 * 100}%`;
-  $("shR").style.cssText = `left:${p1 * 100}%;right:0`;
-  $("win").style.cssText = `left:${p0 * 100}%;width:${(p1 - p0) * 100}%`;
-  syncInputs(false);
-}
-
-let drag = null;
-function pAt(e) { const r = $("track").getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 1); }
-function startDrag(e, mode) {
-  e.preventDefault(); e.stopPropagation();
-  interrupt();
-  drag ={ mode, start: pAt(e), p0: state.p0, p1: state.p1, moved: false };
-}
-$("hL").addEventListener("pointerdown", (e) => startDrag(e, "l"));
-$("hR").addEventListener("pointerdown", (e) => startDrag(e, "r"));
-$("grip").addEventListener("pointerdown", (e) => startDrag(e, "pan"));
-$("tl").addEventListener("pointerdown", (e) => startDrag(e, "new"));
-window.addEventListener("pointermove", (e) => {
-  if (!drag) return;
-  const p = pAt(e);
-  if (Math.abs(p - drag.start) > 0.003) drag.moved = true;
-  if (drag.mode === "l") setRange(Math.min(p, state.p1 - MIN_W), state.p1);
-  else if (drag.mode === "r") setRange(state.p0, Math.max(p, state.p0 + MIN_W));
-  else if (drag.mode === "pan") {
-    const w = drag.p1 - drag.p0, p0 = clamp(drag.p0 + (p - drag.start), 0, 1 - w);
-    setRange(p0, p0 + w);
-  } else if (drag.mode === "new" && drag.moved) setRange(drag.start, p);
-});
-window.addEventListener("pointerup", (e) => {
-  if (!drag) return;
-  // Bo'sh joyga oddiy bosish — shu nuqta atrofida kichik oyna ochiladi
-  if (drag.mode === "new" && !drag.moved) {
-    const w = 0.08, c = drag.start, p0 = clamp(c - w / 2, 0, 1 - w);
-    setRange(p0, p0 + w);
-  }
-  drag = null;
-});
-// ---------- Yillarni qo'lda kiritish: boshlanish tugashdan katta bo'lmasligi kerak ----------
-let errTimer = null;
-function showYearError(msg) {
-  const el = $("yerr");
-  el.textContent = msg; el.classList.add("show");
-  clearTimeout(errTimer);
-  errTimer = setTimeout(() => el.classList.remove("show"), 3500);
-}
-function readYears() { return [parseInt($("y0").value, 10), parseInt($("y1").value, 10)]; }
-function liveCheck(e) {
-  // Faqat raqam va boshidagi minus belgisiga ruxsat
-  const inp = e.target, clean = inp.value.replace(/[^\d-]/g, "").replace(/(?!^)-/g, "");
-  if (clean !== inp.value) inp.value = clean;
-  const [a, b] = readYears();
-  const bad = !isNaN(a) && !isNaN(b) && a > b;
-  $("y0").classList.toggle("bad", bad);
-  $("y1").classList.toggle("bad", bad);
-  if (bad) showYearError("Boshlanish yili tugash yilidan katta bo‘lmasligi kerak");
-  else $("yerr").classList.remove("show");
-}
-function onYearChange(e) {
-  let [a, b] = readYears();
-  $("y0").classList.remove("bad"); $("y1").classList.remove("bad");
-  if (isNaN(a) || isNaN(b)) { syncInputs(true); return; } // noto'g'ri qiymat — avvalgisiga qaytamiz
-  if (a < MIN_Y || b > MAX_Y) showYearError(`Yillar ${MIN_Y} dan ${MAX_Y} gacha bo‘lishi mumkin`);
-  a = clamp(a, MIN_Y, MAX_Y); b = clamp(b, MIN_Y, MAX_Y);
-  if (a > b) {
-    // Hozir o'zgartirilgan maydon ikkinchisiga tenglashtiriladi
-    if (e.target === $("y0")) a = b; else b = a;
-    showYearError("Boshlanish tugashdan katta bo‘la olmaydi — tenglashtirildi");
-  }
-  interrupt();
-  setYears(a, b);
-}
-["y0", "y1"].forEach((id) => {
-  $(id).addEventListener("input", liveCheck);
-  $(id).addEventListener("change", onYearChange);
-  $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
-});
-$("reset").addEventListener("click", () => { interrupt(); setRange(0, 1); });
-
-// ---------- Sayohat kartalari: yangi paydo bo'lgan video uchun mini karta ochiladi ----------
-const MAX_CARDS = 3;          // bir vaqtda ko'pi bilan nechta karta ochiq turadi
-const cards = new Map();      // id -> L.popup (ochilish tartibida)
-function openCard(v) {
-  if (cards.has(v.id)) return;
-  markers[v.id].closePopup();
-  // Oldingi kartalar ixcham holatga o'tadi
-  cards.forEach((p) => setCardOld(p, true));
-  // Eng yangi karta to'liq ko'rinadi; xarita uni ko'rinadigan joyga suradi (autoPan)
-  const pp = L.popup({ autoClose: false, closeOnClick: false, autoPan: true, autoPanPaddingTopLeft: [20, 90], autoPanPaddingBottomRight: [20, 20],
-    className: "jcard", offset: [0, -6] }).setLatLng(v.pos).setContent(popupHtml(v));
-  pp.on("remove", () => cards.delete(v.id));
-  cards.set(v.id, pp);
-  pp.addTo(map);
-  const el = pp.getElement();
-  // Ixcham kartaga sichqoncha olib borilsa — vaqtincha to'liq ochiladi va oldinga chiqadi
-  el.addEventListener("mouseenter", () => { if (el.classList.contains("old")) { el.dataset.wasOld = "1"; setCardOld(pp, false); } el.style.zIndex = 1000; });
-  el.addEventListener("mouseleave", () => { if (el.dataset.wasOld) { delete el.dataset.wasOld; setCardOld(pp, true); } el.style.zIndex = ""; });
-  while (cards.size > MAX_CARDS) closeCard(cards.keys().next().value);
-}
-function setCardOld(p, old) {
-  const el = p.getElement();
-  if (!el || el.classList.contains("old") === old) return;
-  el.classList.toggle("old", old);
-  p.options.autoPan = false; // faqat yangi karta ochilganda xarita suriladi
-  p.update(); // o'lcham o'zgardi — joylashuvni qayta hisoblaymiz
-}
-function closeCard(id) { const p = cards.get(id); if (p) { cards.delete(id); map.removeLayer(p); } }
-function clearCards() { [...cards.keys()].forEach(closeCard); }
-// Foydalanuvchi o'zi davr tanlasa — sayohat to'xtaydi va kartalar yopiladi
-function interrupt() { stopPlay(); clearCards(); }
-
-// ---------- Tarix bo'ylab sayohat (animatsiya) ----------
-let anim = null;
-function stopPlay() {
-  if (!anim) return;
-  clearInterval(anim.timer); anim = null;
-  $("play").textContent = "▶ Tarix bo'ylab sayohat";
-}
-$("play").addEventListener("click", () => {
-  if (anim) return stopPlay(); // pauza: ochiq kartalar joyida qoladi
-  clearCards();
-  map.closePopup();
-  prevIds = new Set(); lastKey = null; // birinchi kadrda ko'rinadigan videolar ham karta oladi
-  let w = state.p1 - state.p0;
-  if (isFull() || w > 0.4) w = 0.09;
-  let from = state.p1 >= 0.999 || isFull() ? 0 : state.p0;
-  const SPEED = 0.04; // chiziq ulushi / soniya (kartalarni o'qishga ulgurish uchun sekinroq)
-  anim = { t0: performance.now(), from, w };
-  $("play").textContent = "⏸ To'xtatish";
-  const step = () => {
-    const p0 = Math.min(anim.from + ((performance.now() - anim.t0) / 1000) * SPEED, 1 - anim.w);
-    setRange(p0, p0 + anim.w);
-    if (p0 >= 1 - anim.w) stopPlay();
-  };
-  step();
-  anim.timer = setInterval(step, 33);
-});
-
-// ---------- Filtrlar, ro'yxat ----------
-function chip(parent, label, color, isOn, onClick) {
-  const b = document.createElement("button");
-  b.className = "chip" + (isOn ? " on" : "");
-  b.innerHTML = (color ? `<span class="dot" style="background:${color}"></span>` : "") + esc(label);
-  b.onclick = onClick;
-  parent.appendChild(b);
-}
-function renderChips() {
-  const r = $("rukn"); r.innerHTML = "";
-  chip(r, "Hammasi", null, !state.rukn, () => { state.rukn = null; render(); });
-  Object.entries(RUKN).forEach(([k, x]) => chip(r, x.name, x.color, state.rukn === k, () => { state.rukn = state.rukn === k ? null : k; render(); }));
-  const e = $("era"); e.innerHTML = "";
-  const [a, b] = yRange();
-  ERAS.forEach((x) => {
-    const on = !isFull() && a === x.from && b === x.to;
-    chip(e, x.name, null, on, () => { interrupt(); on ? setRange(0, 1) : setYears(x.from, x.to); });
-  });
-  const s = $("sort"); s.innerHTML = '<span class="lbl">Saralash:</span>';
-  Object.entries(SORTS).forEach(([k, name]) => chip(s, name, null, state.sort === k, () => { state.sort = k; lastKey = null; render(); }));
-}
-
-function sorted(list) {
-  if (state.sort === "mashhur") return [...list].sort((a, b) => b.v - a.v);
-  if (state.sort === "xron") return [...list].sort((a, b) => a.y[0] - b.y[0]);
-  return list;
-}
-
-function renderList(shown) {
-  const ul = $("list"); ul.innerHTML = "";
-  if (!shown.length) { ul.innerHTML = '<li class="empty">Bu davr yoki so‘rov bo‘yicha video topilmadi. Oynani kengaytirib ko‘ring.</li>'; return; }
-  sorted(shown).forEach((v) => {
-    const li = document.createElement("li");
-    li.dataset.id = v.id;
-    li.style.setProperty("--c", RUKN[v.r].color);
-    if (state.sel === v.id) li.className = "sel";
-    li.innerHTML = `<img loading="lazy" src="${thumb(v.id)}" alt="">
-      <div><div class="t">${esc(v.t)}</div>
-      <div class="m"><span style="color:${RUKN[v.r].color}">●</span> ${yearsOf(v)} · ${esc(v.p)}<br>${viewsText(v.v)}</div></div>`;
-    li.onclick = () => select(v.id, true);
-    ul.appendChild(li);
-  });
-}
-
-let lastKey = null;
-let shownNow = VIDEOS;
-function render() {
-  const shown = VIDEOS.filter(matches);
-  shownNow = shown;
-  const [a, b] = yRange();
-  $("bigYear").textContent = isFull() ? "Butun tarix" : a === b ? yearText(a) : `${yearText(a)} — ${yearText(b)}`;
-  $("bigSub").textContent = `${shown.length} ta video`;
-  $("count").textContent = `${shown.length} ta video (jami ${VIDEOS.length})`;
-  renderChips();
-  // Ro'yxat va markerlarni faqat tarkib o'zgarganda qayta chizamiz (animatsiya silliq bo'lishi uchun)
-  const key = shown.map((v) => v.id).join(",");
-  if (key === lastKey) return;
-  lastKey = key;
-  const ids = new Set(shown.map((v) => v.id));
-  const entered = shown.filter((v) => !prevIds.has(v.id));
-  VIDEOS.forEach((v) => {
-    const on = ids.has(v.id);
-    if (on && !map.hasLayer(markers[v.id])) markers[v.id].addTo(map);
-    if (!on && map.hasLayer(markers[v.id])) markers[v.id].remove();
-    if (!on) closeCard(v.id);
-    bars[v.id]?.classList.toggle("dim", !on);
-  });
-  prevIds = ids;
-  // Sayohat paytida: yangi kirgan videolarning kartasini ochamiz
-  if (anim && entered.length) entered.sort((a, b) => a.y[0] - b.y[0]).forEach(openCard);
-  renderList(shown);
-}
-let prevIds = new Set(VIDEOS.map((v) => v.id));
-
-function select(id, fly) {
-  state.sel = id;
-  const v = VIDEOS.find((x) => x.id === id);
-  Object.entries(bars).forEach(([k, el]) => el.classList.toggle("sel", k === id));
-  document.querySelectorAll("#list li").forEach((li) => li.classList.toggle("sel", li.dataset.id === id));
-  const li = document.querySelector(`#list li[data-id="${CSS.escape(id)}"]`);
-  // Ro'yxatni faqat u o'zi aylanadigan bo'lsa (kompyuterda) suramiz; telefonda butun sahifa sakrab ketmasin
-  const ul = $("list");
-  if (li && ul.scrollHeight > ul.clientHeight + 1) li.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  if (fly) {
-    map.flyTo(v.pos, Math.max(map.getZoom(), 4), { duration: 0.8 });
-    if (map.hasLayer(markers[id])) setTimeout(() => markers[id].openPopup(), 850);
-  }
-}
-
-$("dice").addEventListener("click", () => {
-  if (!shownNow.length) return;
-  const v = shownNow[Math.floor(Math.random() * shownNow.length)];
-  select(v.id, true);
-});
-$("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); render(); });
-
-buildTimeline(VIDEOS);
-drawWindow();
-render();
-// ---------- Sahifa ochilganda: "Yangi video" yoki "Kun videosi" kartasi ----------
-function localDateKey(d) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-function pickFeatured(now = new Date()) {
-  const newest = VIDEOS[0];
-  if (newest && newest.d) {
-    const days = Math.floor((new Date(localDateKey(now) + "T00:00:00") - new Date(newest.d + "T00:00:00")) / 864e5);
-    if (days >= 0 && days <= 7) {
-      const when = days === 0 ? "bugun" : days === 1 ? "kecha" : `${days} kun oldin`;
-      return { v: newest, flag: `🆕 Yangi video · ${when}` };
-    }
-  }
-  // Sanaga bog'liq tanlov: bir kunda hamma bir xil videoni ko'radi, ertasiga boshqasi
-  let h = 0;
-  for (const ch of localDateKey(now)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return { v: VIDEOS[h % VIDEOS.length], flag: "⭐ Kun videosi" };
-}
-
-const HINT_KEY = "tarixXaritasi.hintSeen";
-function firstVisitHint() {
-  try {
-    if (localStorage.getItem(HINT_KEY)) return "";
-    localStorage.setItem(HINT_KEY, "1");
-  } catch (e) { /* localStorage yopiq bo'lsa ham ko'rsatma chiqaveradi */ }
-  return "👇 Pastdagi <b>vaqt chizig‘idan</b> davr tanlang yoki <b>▶ Tarix bo‘ylab sayohat</b>ni boshlang. Doirachalarni bossangiz, boshqa videolar ochiladi.";
-}
-
-function showFeatured() {
-  const { v, flag } = pickFeatured();
-  const hint = firstVisitHint();
-  select(v.id, false);
-  const ring = markers[v.id].getElement();
-  if (ring) ring.classList.add("pulse");
-  const pp = L.popup({ className: "feat", autoPanPaddingTopLeft: [20, 90], autoPanPaddingBottomRight: [20, 20], offset: [0, -6] })
-    .setLatLng(v.pos).setContent(popupHtml(v, { flag, hint }));
-  pp.on("remove", () => ring && ring.classList.remove("pulse"));
-  map.flyTo(v.pos, Math.max(map.getZoom(), 3), { duration: 1.2 });
-  map.once("moveend", () => { if (!anim) pp.openOn(map); });
-}
-
-// Joylashuv tugagach xaritani videolarga moslaymiz (Antarktida boshlang‘ich ko‘rinishga kirmaydi),
-// so'ng tanlangan videoga uchib borib, kartasini ochamiz
-setTimeout(() => {
-  map.invalidateSize();
-  map.fitBounds(L.latLngBounds(VIDEOS.filter((v) => v.ll[0] > -60).map((v) => v.pos)), { padding: [30, 30], animate: false });
-  setTimeout(showFeatured, 500);
-}, 100);
-</script>
+<script src="data/rulers.js"></script>
+<script src="data/people.js"></script>
+<script src="data/battles.js"></script>
+<script src="js/app.js"></script>
+<script src="js/info.js"></script>
+<script src="js/globe.js"></script>
 </body>
 </html>

@@ -1,21 +1,48 @@
 # Tarix xaritasi
 
-[@Alimoff](https://www.youtube.com/@Alimoff) YouTube kanalidagi videolar xaritada va vaqt chizig'ida.
+[@Alimoff](https://www.youtube.com/@Alimoff) YouTube kanalidagi videolar xaritada va vaqt chizig'ida —
+o'sha davr davlat chegaralari, hukmdorlar, shaxslar va janglar bilan birga.
 **Muxlislar loyihasi — rasmiy emas.**
 
 Sayt: https://ruslandefault.github.io/Alimov/
 
-## Imkoniyatlar
-- Har bir video xaritada o'z joyida; doiracha kattaligi — ko'rishlar soni
-- Vaqt chizig'ida davrni sichqoncha bilan tanlash yoki yillarni qo'lda kiritish
-- "▶ Tarix bo'ylab sayohat" — davr o'zi suriladi, videolar kartalari ochiladi
-- Rukn, davr, qidiruv va saralash bo'yicha filtrlar
-- Sahifa ochilganda "Yangi video" yoki "Kun videosi" kartasi
+## Bo'limlar
+- **Alimov** — kanal videolari (doiracha kattaligi — ko'rishlar soni), rukn va saralash filtrlari, "Kun videosi"
+- **Hududlar** — tanlangan yildagi davlat va xalqlar chegaralari (xaritada nomlari bilan)
+- **Hukmdorlar** — shu yilda hukmronlik qilganlar (poytaxtda)
+- **Shaxslar** — shu yilda yashagan mashhur shaxslar (tug'ilgan joyida)
+- **Janglar** — tanlangan yil atrofidagi janglar
+
+Xaritaning chap yuqori burchagida **🗺 Xarita / 🌐 Globus** almashtirgichi bor: globus rejimida
+(globe.gl, faqat bosilganda yuklanadi) xuddi shu chegaralar, nomlar va belgilar 3D globusda ko'rinadi —
+sichqoncha bilan aylantiring, g'ildirak bilan yaqinlashtiring. Havola `&g=1` bilan globusda ochiladi.
+
+Pastdagi vaqt chizig'ida yilni suring, ◀ ▶ (yoki klaviaturada ← →, Shift bilan 10 yil) bilan bir yilga
+yuring, yoki yilni pufakchaga yozing (miloddan avvalgi uchun `-300`). "▶ Tarix bo'ylab sayohat" yillarni
+o'zi suradi. Manzil satri joriy holatni saqlaydi (`#t=battles&y=1355&v=…`) — havolani ulashish mumkin.
+
+## Fayllar
+- `index.html`, `css/style.css`, `js/app.js` — sayt
+- `videos.js` — videolar ro'yxati (qo'lda to'ldiriladi)
+- `data/rulers.js`, `data/people.js`, `data/battles.js` — Wikidata'dan yaratilgan, qo'lda tahrirlamang
+- `tools/fetch_wikidata.py` — shu fayllarni qayta yaratadi
 
 ## Yangi video qo'shish
 `videos.js` faylining boshiga bitta qator qo'shing (maydonlar fayl boshida tushuntirilgan)
 va unga yuklangan sanani yozing, masalan `d: "2026-12-09"`.
 `a: 1` belgisi bor videolarning yili/joyi taxminiy — tekshirib, belgini olib tashlang.
+
+## Hukmdorlar, shaxslar, janglar ro'yxatini yangilash
+```
+python tools/fetch_wikidata.py
+```
+Bir necha soniyada QLever (Wikidata nusxasi) orqali yangilaydi. U ishlamasa: `python tools/fetch_wikidata.py --wdqs`.
+
+## Manbalar va litsenziyalar
+- Chegaralar: [historical-basemaps](https://github.com/aourednik/historical-basemaps) (A. Ourednik, GPL-3.0) — sahifa ochilganda jsDelivr orqali yuklanadi.
+  Har yil uchun emas, mavjud yillar uchun (masalan 1300, 1400, 1492…): eng yaqin oldingi xarita ko'rsatiladi.
+- Hukmdorlar, shaxslar, janglar: [Wikidata](https://www.wikidata.org) (CC0)
+- Relyef xaritasi: Esri World Physical Map
 
 ## Lokal ishga tushirish
 ```
