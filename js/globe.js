@@ -103,6 +103,7 @@ function setViewMode(mode) {
 
   if (toGlobe) {
     globeOn = true;
+    track("globus", "Globus rejimi");
     loadingEl.textContent = "Globus yuklanmoqda…";
     loadingEl.classList.add("show");
     ensureGlobe().then(() => {

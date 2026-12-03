@@ -19,6 +19,7 @@ const wikiCache = new Map(); // kalit -> Promise<{links, pages}>
 // ---------- Oynani ochish / yopish ----------
 function openInfo(kind, x, opts = {}) {
   const token = ++infoToken;
+  if (!opts.flag) track("oyna/" + kind, "Yon oyna: " + kind); // "Kun videosi" avtomatik ochiladi — sanamaymiz
   $("info").hidden = false;
   $("mapWrap").classList.add("has-info");
   const body = $("infoBody");
